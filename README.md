@@ -1,76 +1,132 @@
-# Visual Studio Code - Open Source ("Code - OSS")
-[![Feature Requests](https://img.shields.io/github/issues/microsoft/vscode/feature-request.svg)](https://github.com/microsoft/vscode/issues?q=is%3Aopen+is%3Aissue+label%3Afeature-request+sort%3Areactions-%2B1-desc)
-[![Bugs](https://img.shields.io/github/issues/microsoft/vscode/bug.svg)](https://github.com/microsoft/vscode/issues?utf8=✓&q=is%3Aissue+is%3Aopen+label%3Abug)
+# Term Studio
 
-## The Repository
+Term Studio brings a familiar VS Code editing workflow to your terminal. Use the same editor and shortcuts at your development machine and on a server. Open the checkout on the machine where you want to work, then read, edit, and compile the project with the tools installed there. Over SSH, Term Studio and your compiler run on the server.
 
-This repository ("`Code - OSS`") is where we (Microsoft) develop the [Visual Studio Code](https://code.visualstudio.com) product together with the community. Not only do we work on code and issues here, but we also publish our [roadmap](https://github.com/microsoft/vscode/wiki/Roadmap), [monthly iteration plans](https://github.com/microsoft/vscode/wiki/Iteration-Plans), and our [endgame plans](https://github.com/microsoft/vscode/wiki/Running-the-Endgame). This source code is available to everyone under the standard [MIT license](https://github.com/microsoft/vscode/blob/main/LICENSE.txt).
+The interface takes its cues from Borland C++ 3.1. It has blue editor windows, framed dialogs, keyboard menus, and visible scrollbars, with mouse selection and clickable controls in a compatible terminal.
 
-## Visual Studio Code
+![Term Studio editing a long file from Polkadot SDK](media/editor.png)
 
-<p align="center">
-  <img alt="VS Code in action" src="https://github.com/user-attachments/assets/56af271c-949d-454c-a3ea-16188c063414">
-</p>
+## Real-time editor demo
 
-[Visual Studio Code](https://code.visualstudio.com) is a distribution of the `Code - OSS` repository with Microsoft-specific customizations released under a traditional [Microsoft product license](https://code.visualstudio.com/License/).
+[![Watch the real-time demo of typing, moving the caret, and scrolling](media/source-navigation.png)](media/editor-demo.mp4)
 
-[Visual Studio Code](https://code.visualstudio.com) combines the simplicity of a code editor with what developers need for their core edit-build-debug cycle. It provides comprehensive code editing, navigation, and understanding support along with lightweight debugging, a rich extensibility model, and lightweight integration with existing tools.
+The recording shows how quickly the editor responds to typing, arrow-key caret movement, and scrolling in a Polkadot SDK checkout. It plays at actual speed. The edits shown in the demo were unsaved. [Polkadot SDK project](https://github.com/paritytech/polkadot-sdk)
 
-Visual Studio Code is updated monthly with new features and bug fixes. You can download it for Windows, macOS, and Linux on the [Visual Studio Code website](https://code.visualstudio.com/Download). To get the latest releases every day, install the [Insiders build](https://code.visualstudio.com/insiders).
+## Download
 
-## Contributing
+Installer downloads will appear on the [Releases page](https://github.com/hand-coders/term-studio/releases) after publication. Once a release is available, replace `VERSION` below with its numeric version. The macOS disk image covers Apple Silicon and Intel. The Windows and Linux packages are for x86-64.
 
-There are many ways in which you can participate in this project, for example:
+| Platform | Asset name |
+| --- | --- |
+| macOS | `term-studio-VERSION-ts-macos.dmg` |
+| Windows | `term-studio-VERSION-ts-windows.msi` |
+| Ubuntu | `term-studio-VERSION-ts-ubuntu.deb` |
+| Other Linux | `term-studio-VERSION-ts-linux.tar.gz` |
 
-* [Submit bugs and feature requests](https://github.com/microsoft/vscode/issues), and help us verify them as they are checked in
-* Review [source code changes](https://github.com/microsoft/vscode/pulls)
-* Review the [documentation](https://github.com/microsoft/vscode-docs) and make pull requests for anything from typos to new content.
+Use a terminal that supports Unicode and mouse input. Install your project’s compiler and build tools on the machine where you edit and build.
 
-If you are interested in fixing issues and contributing directly to the codebase, please see the document [How to Contribute](https://github.com/microsoft/vscode/wiki/How-to-Contribute), which covers the following:
+## macOS
 
-* [How to build and run from source](https://github.com/microsoft/vscode/wiki/How-to-Contribute)
-* [The development workflow, including debugging and running tests](https://github.com/microsoft/vscode/wiki/How-to-Contribute#debugging)
-* [Coding guidelines](https://github.com/microsoft/vscode/wiki/Coding-Guidelines)
-* [Submitting pull requests](https://github.com/microsoft/vscode/wiki/How-to-Contribute#pull-requests)
-* [Finding an issue to work on](https://github.com/microsoft/vscode/wiki/How-to-Contribute#where-to-contribute)
-* [Contributing to translations](https://aka.ms/vscodeloc)
+1. Install Node.js 24 from the official macOS installer and verify that `node --version` works in Terminal or iTerm2. Install Git if your project uses it. [Node.js downloads](https://nodejs.org/en/download)
+2. Open the downloaded DMG. Run `install.sh` from the mounted image. It selects the binary for your Mac and installs it in `/Applications/TermStudio` by default.
 
-## Feedback
+```sh
+version=VERSION
+mount_dir="$(mktemp -d)"
+hdiutil attach "$HOME/Downloads/term-studio-$version-ts-macos.dmg" -nobrowse -readonly -mountpoint "$mount_dir"
+bash "$mount_dir/install.sh"
+hdiutil detach "$mount_dir"
+rmdir "$mount_dir"
+```
 
-* Ask a question on [Stack Overflow](https://stackoverflow.com/questions/tagged/vscode)
-* [Request a new feature](CONTRIBUTING.md)
-* Upvote [popular feature requests](https://github.com/microsoft/vscode/issues?q=is%3Aopen+is%3Aissue+label%3Afeature-request+sort%3Areactions-%2B1-desc)
-* [File an issue](https://github.com/microsoft/vscode/issues)
-* Connect with the extension author community on [GitHub Discussions](https://github.com/microsoft/vscode-discussions/discussions) or [Slack](https://aka.ms/vscode-dev-community)
-* Follow [@code](https://x.com/code) and let us know what you think!
+Add the following line to `~/.zshrc` for new terminal sessions. Add it to `~/.bashrc` if you use Bash.
 
-See our [wiki](https://github.com/microsoft/vscode/wiki/Feedback-Channels) for a description of each of these channels and information on some other available community-driven channels.
+```sh
+export PATH="/Applications/TermStudio:$PATH"
+```
 
-## Related Projects
+Open a new terminal, change to your project directory, and run `tstudio .`.
 
-Many of the core components and extensions to VS Code live in their own repositories on GitHub. For example, the [node debug adapter](https://github.com/microsoft/vscode-node-debug) and the [mono debug adapter](https://github.com/microsoft/vscode-mono-debug) repositories are separate from each other. For a complete list, please visit the [Related Projects](https://github.com/microsoft/vscode/wiki/Related-Projects) page on our [wiki](https://github.com/microsoft/vscode/wiki).
+## Windows
 
-## Bundled Extensions
+1. Install the x64 Microsoft Visual C++ Redistributable. Install Git if your project uses it. Use Windows Terminal for mouse support. [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist)
+2. Open the x64 MSI and complete the installer. The default per-user location is `%LOCALAPPDATA%\Programs\TermStudio`.
+3. Add the installation directory to your user PATH using **Edit environment variables for your account**, or run the following in PowerShell.
 
-VS Code includes a set of built-in extensions located in the [extensions](extensions) folder, including grammars and snippets for many languages. Extensions that provide rich language support (inline suggestions, Go to Definition) for a language have the suffix `language-features`. For example, the `json` extension provides coloring for `JSON` and the `json-language-features` extension provides rich language support for `JSON`.
+```powershell
+$dir = Join-Path $env:LOCALAPPDATA 'Programs\TermStudio'
+$userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
+$entries = @($userPath -split ';' | Where-Object { $_ })
+if ($entries -notcontains $dir) {
+    [Environment]::SetEnvironmentVariable('Path', (($entries + $dir) -join ';'), 'User')
+}
+```
 
-## Development Container
+Open a new Windows Terminal window and run `tstudio .` from your project directory.
 
-This repository includes a Visual Studio Code Dev Containers / GitHub Codespaces development container.
+## Ubuntu
 
-* For [Dev Containers](https://aka.ms/vscode-remote/download/containers), use the **Dev Containers: Clone Repository in Container Volume...** command, which creates a Docker volume for better disk I/O on macOS and Windows.
-  * If you already have VS Code and Docker installed, you can also click [here](https://vscode.dev/redirect?url=vscode://ms-vscode-remote.remote-containers/cloneInVolume?url=https://github.com/microsoft/vscode) to get started. This will cause VS Code to automatically install the Dev Containers extension if needed, clone the source code into a container volume, and spin up a dev container for use.
+Use the x86-64 DEB on Ubuntu 26.04. APT installs the package dependencies, including a compatible Node.js version. The installer puts `tstudio` in `/usr/bin`, which is already on the usual PATH. [Ubuntu package management](https://documentation.ubuntu.com/server/how-to/software/package-management/)
 
-* For Codespaces, install the [GitHub Codespaces](https://marketplace.visualstudio.com/items?itemName=GitHub.codespaces) extension in VS Code, and use the **Codespaces: Create New Codespace** command.
+```sh
+version=VERSION
+cd "$HOME/Downloads"
+sudo apt-get update
+sudo apt-get install -y ca-certificates git ripgrep nodejs
+sudo apt-get install "./term-studio-$version-ts-ubuntu.deb"
+tstudio .
+```
 
-Docker / the Codespace should have at least **4 cores and 6 GB of RAM (8 GB recommended)** to run a full build. See the [development container README](.devcontainer/README.md) for more information.
+Run the last command from your project directory to open that workspace.
 
-## Code of Conduct
+## CentOS Stream and other Linux distributions
 
-This project has adopted the [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/). For more information, see the [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/) or contact [opencode@microsoft.com](mailto:opencode@microsoft.com) with any additional questions or comments.
+Use the x86-64 tarball. Install Git, Ripgrep, CA certificates, and the standard C/C++ runtime for your distribution. Install Node.js 24 and make it available as `node` or `node-24`. Use the official Node.js 24 Linux x64 download if your distribution supplies an older version. [Node.js downloads](https://nodejs.org/en/download)
 
-## License
+```sh
+# Debian
+sudo apt-get update
+sudo apt-get install -y ca-certificates git ripgrep libc6 libstdc++6
 
-Copyright (c) Microsoft Corporation. All rights reserved.
+# Fedora
+sudo dnf install -y ca-certificates git ripgrep glibc libstdc++ nodejs24
 
-Licensed under the [MIT](LICENSE.txt) license.
+# CentOS Stream
+sudo dnf install -y ca-certificates git glibc libstdc++
+sudo dnf install -y ripgrep
+```
+
+On CentOS Stream, enable the appropriate EPEL repositories first if `dnf` cannot find Ripgrep. [EPEL setup](https://docs.fedoraproject.org/en-US/epel/getting-started/)
+
+```sh
+version=VERSION
+mkdir -p "$HOME/.local/opt"
+tar -xzf "$HOME/Downloads/term-studio-$version-ts-linux.tar.gz" -C "$HOME/.local/opt"
+export PATH="$HOME/.local/opt/TermStudio:$PATH"
+```
+
+Add that `export PATH` line to your shell startup file, such as `~/.bashrc` or `~/.zshrc`. Then run `tstudio .` from your project directory.
+
+## Work locally or over SSH
+
+```sh
+tstudio              # Open an empty workbench
+tstudio .            # Open the current project folder
+tstudio README.md    # Open a file
+```
+
+On a server, install Term Studio and the project’s tools, then connect over SSH and run it from the checkout.
+
+```sh
+ssh user@development-server
+cd ~/projects/example
+tstudio .
+```
+
+Open the integrated terminal from the **Terminal** menu to run the project’s ordinary build commands. For example, a project configured with CMake can use `cmake -S . -B build` followed by `cmake --build build`.
+
+## More views
+
+![Two source files open in the editor tab strip](media/open-files.png)
+
+![Command Palette filtered to navigation actions](media/command-palette.png)
